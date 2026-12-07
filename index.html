@@ -207,11 +207,6 @@ a.igs{color:inherit;text-decoration:underline;text-underline-offset:.4cqw}
 .tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:8px;padding:4px 10px;background:var(--terra);color:#FFF}.op.dk .tag{background:var(--ipe);color:var(--night)}
 .price{font:800 clamp(44px,6vw,60px)/1 'Bricolage Grotesque',sans-serif;color:var(--terra);white-space:nowrap}.op.dk .price{color:var(--ipe)}
 .rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #3A4A4F;font-size:15px}.rows div:last-child{border:0;font-weight:700}.rows span:last-child{white-space:nowrap}
-.pick{margin-top:auto;min-height:48px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:700 16px 'DM Sans',sans-serif;cursor:pointer}
-.pick:hover,.pick:focus-visible{background:var(--terra);border-color:var(--terra);color:#FFF;outline:none}.op.dk .pick:hover,.op.dk .pick:focus-visible{background:var(--ipe);border-color:var(--ipe);color:var(--night)}
-.reply{display:none;margin-top:18px;border-radius:18px;padding:20px 22px;background:var(--sand)}
-.reply.on{display:block}.reply q{display:block;font-size:16px;margin:8px 0 14px;quotes:none}
-.reply button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--terra);color:#FFF;font:700 15px 'DM Sans',sans-serif;cursor:pointer}
 .cont{margin-top:18px;border-radius:24px;padding:clamp(22px,3vw,32px);background:var(--sand)}
 .cont h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}
 @media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}}
@@ -223,13 +218,10 @@ a.igs{color:inherit;text-decoration:underline;text-underline-offset:.4cqw}
 <div class="opts">
 <div class="op dk"><span class="tag">Opção 1 · Permuta</span><div><div class="price">R$ 4.200</div><p>3 meses de gestão pelos móveis</p></div>
 <div class="rows"><div><span>Gestão de redes sociais, 3 meses × R$ 1.500</span><span>R$ 4.500</span></div><div><span>Desconto por fechar o pacote na permuta</span><span>− R$ 300</span></div><div><span>Total na permuta, equivalente ao orçamento dos móveis</span><span>R$ 4.200</span></div></div>
-<p style="font-size:14.5px;color:#D9D2C7">Sem pagamento mensal nos 3 meses: o valor é compensado integralmente pelo orçamento dos móveis.</p>
-<button class="pick" data-op="a Opção 1, a permuta de R$ 4.200 em móveis">Quero a Opção 1</button></div>
+<p style="font-size:14.5px;color:#D9D2C7">Sem pagamento mensal nos 3 meses: o valor é compensado integralmente pelo orçamento dos móveis.</p></div>
 <div class="op"><span class="tag">Opção 2 · Pago, sem permuta</span><div><div class="price">R$ 1.500</div><p>por mês, sem fidelidade</p></div>
-<p>Mesmo pacote da Opção 1, pago mês a mês.</p><p><b>Sem fidelidade:</b> encerramento ao final de qualquer mês, com aviso de 15 dias e sem multa.</p><p>O primeiro mês funciona como teste: se não gostarem, param ali.</p>
-<button class="pick" data-op="a Opção 2, o plano pago de R$ 1.500 por mês">Quero a Opção 2</button></div>
+<p>Mesmo pacote da Opção 1, pago mês a mês.</p><p><b>Sem fidelidade:</b> encerramento ao final de qualquer mês, com aviso de 15 dias e sem multa.</p><p>O primeiro mês funciona como teste: se não gostarem, param ali.</p></div>
 </div>
-<div class="reply" id="reply" aria-live="polite"><b>Para confirmar, mande esta mensagem para a Ligia no Instagram <a class="ig" href="https://www.instagram.com/ligiatorrrrres/">@ligiatorrrrres</a>:</b><q id="msg"></q><button type="button" id="copy">Copiar mensagem</button> <span id="copied" style="font-size:14px;margin-left:8px"></span></div>
 <div class="cont"><div class="kick" style="margin-bottom:6px">Depois dos 3 meses</div><h3>Continuidade a R$ 1.500 por mês, com o mesmo pacote</h3><p>Ao final do ciclo inicial de 3 meses, na permuta ou no pago, a gestão continua com o mesmo pacote: planejamento, 4 posts e 4 stories por mês (um de cada por semana), produção in loco 1 vez por mês, no sábado, post de parceria e depoimentos sempre que forem coletados. Na continuidade também não há fidelidade: encerramento ao final de qualquer mês, com aviso de 15 dias e sem multa.</p></div>
 </div></section>
 
@@ -321,9 +313,6 @@ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
 const ro=new ResizeObserver(upd);ro.observe(tr);upd();
 }
-const reply=document.getElementById('reply'),msg=document.getElementById('msg'),copied=document.getElementById('copied');
-for(const b of document.querySelectorAll('.pick'))b.addEventListener('click',()=>{msg.textContent=`Olá, Ligia! Aqui é da Atlanta Móveis Planejados. Lemos a proposta e escolhemos ${b.dataset.op}. Vamos marcar a reunião de alinhamento?`;copied.textContent='';reply.classList.add('on');reply.scrollIntoView({behavior:'smooth',block:'nearest'});});
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);copied.textContent='Mensagem copiada.'}catch(e){copied.textContent='Não deu para copiar aqui. Selecione o texto acima e copie.'}});
 }
 </script>
 </body>
